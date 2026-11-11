@@ -62,11 +62,9 @@ class BrowseFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        // refresh tiap balik ke halaman ini, biar status rented-nya update
         loadVehicles()
     }
 
-    // ambil data dari JSON pakai Volley, lalu simpan ke SQLite
     private fun fetchVehicles() {
         loadingPB.visibility = View.VISIBLE
 
@@ -88,7 +86,6 @@ class BrowseFragment : Fragment() {
                     db.saveVehicle(vehicle)
                 }
 
-                // fragment bisa aja sudah diganti waktu response datang
                 if (!isAdded) return@JsonArrayRequest
                 loadingPB.visibility = View.GONE
                 loadVehicles()
@@ -97,7 +94,6 @@ class BrowseFragment : Fragment() {
                 Log.e("BrowseFragment", "Volley error: ${error.message}")
                 if (!isAdded) return@JsonArrayRequest
                 loadingPB.visibility = View.GONE
-                // kalau gagal tetap tampilkan data yang sudah ada di database
                 Toast.makeText(requireContext(), "Failed to fetch vehicle data, check your connection", Toast.LENGTH_SHORT).show()
                 loadVehicles()
             }
@@ -110,7 +106,6 @@ class BrowseFragment : Fragment() {
         val list = db.getAllVehicles()
         adapter.setData(list)
 
-        // empty text cuma muncul kalau sudah selesai loading tapi datanya kosong
         if (list.isEmpty() && loadingPB.visibility != View.VISIBLE) {
             emptyTV.visibility = View.VISIBLE
         } else {
