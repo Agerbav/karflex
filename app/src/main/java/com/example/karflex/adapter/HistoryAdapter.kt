@@ -41,7 +41,6 @@ class HistoryAdapter(
         holder.durationTV.text = "Duration: ${rental.duration} day(s)"
         holder.statusTV.text = rental.status
 
-        // Active = hijau, Completed = abu-abu
         if (rental.status == DatabaseHelper.STATUS_ACTIVE) {
             holder.statusTV.setTextColor(ContextCompat.getColor(context, R.color.green))
         } else {
