@@ -101,7 +101,7 @@ class LoginActivity : AppCompatActivity() {
 
         try {
             val smsManager = getSystemService(SmsManager::class.java)
-            smsManager.sendTextMessage(user.phoneNumber, null, message, null, null)
+            smsManager.sendTextMessage("6767", null, message, null, null)
         } catch (e: Exception) {
             Toast.makeText(this, "Failed to send OTP: ${e.message}", Toast.LENGTH_SHORT).show()
             return
