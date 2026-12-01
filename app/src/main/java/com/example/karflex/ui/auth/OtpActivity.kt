@@ -44,7 +44,6 @@ class OtpActivity : AppCompatActivity() {
             SessionManager(this).saveLogin(userId)
             Toast.makeText(this, "Login Successful", Toast.LENGTH_SHORT).show()
 
-            // clear back stack biar user gak bisa back ke login/otp
             val intent = Intent(this, MainActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)

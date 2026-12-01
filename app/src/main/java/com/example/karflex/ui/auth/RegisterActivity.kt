@@ -60,7 +60,6 @@ class RegisterActivity : AppCompatActivity() {
 
             if (db.insertUser(username, password, phone)) {
                 Toast.makeText(this, "Register Successful, please login", Toast.LENGTH_SHORT).show()
-                // balik ke login page (login activity masih ada di back stack)
                 finish()
             } else {
                 Toast.makeText(this, "Register failed, please try again", Toast.LENGTH_SHORT).show()

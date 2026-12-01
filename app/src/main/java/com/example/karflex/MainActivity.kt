@@ -11,12 +11,10 @@ import com.example.karflex.ui.home.MyRentalFragment
 import com.example.karflex.ui.home.ProfileFragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
-// Home page, isinya 3 section yang diganti lewat bottom navigation
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // jaga-jaga kalau belum login
         if (!SessionManager(this).isLoggedIn()) {
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
@@ -35,7 +33,6 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
-        // pertama kali buka langsung ke Browse
         if (savedInstanceState == null) {
             bottomNav.selectedItemId = R.id.nav_browse
         }

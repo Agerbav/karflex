@@ -25,7 +25,6 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var db: DatabaseHelper
 
-    // user yang lagi nunggu izin SMS
     private var pendingUser: User? = null
 
     private val smsPermissionLauncher =
@@ -41,7 +40,6 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // kalau sudah pernah login (sudah lewat OTP), langsung ke home
         if (SessionManager(this).isLoggedIn()) {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
@@ -81,7 +79,6 @@ class LoginActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // cek permission SMS dulu sebelum kirim OTP
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS)
                 == PackageManager.PERMISSION_GRANTED
             ) {
@@ -99,13 +96,12 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun sendOtp(user: User) {
-        // 4 digit random, bisa diawali 0 (contoh: 0427)
         val otp = String.format(Locale.US, "%04d", Random.nextInt(0, 10000))
         val message = "Your KarFlex OTP code is $otp. Do not share this code with anyone."
 
         try {
             val smsManager = getSystemService(SmsManager::class.java)
-            smsManager.sendTextMessage(user.phoneNumber, null, message, null, null)
+            smsManager.sendTextMessage("6767", null, message, null, null)
         } catch (e: Exception) {
             Toast.makeText(this, "Failed to send OTP: ${e.message}", Toast.LENGTH_SHORT).show()
             return
