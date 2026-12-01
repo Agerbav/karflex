@@ -13,7 +13,6 @@ import org.maplibre.android.maps.MapView
 class LocationActivity : AppCompatActivity() {
 
     companion object {
-        // style peta dari OpenFreeMap (datanya OpenStreetMap), gratis dan gak perlu API key
         const val STYLE_URL = "https://tiles.openfreemap.org/styles/liberty"
     }
 
@@ -22,7 +21,6 @@ class LocationActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // MapLibre harus di-init dulu sebelum setContentView
         MapLibre.getInstance(this)
         setContentView(R.layout.activity_location)
 
@@ -42,14 +40,12 @@ class LocationActivity : AppCompatActivity() {
                         .position(karflex)
                         .title("KarFlex")
                 )
-                // langsung tampilkan nama marker-nya
                 map.selectMarker(marker)
             }
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(karflex, 16.0))
         }
     }
 
-    // MapView perlu ikut lifecycle activity
     override fun onStart() {
         super.onStart()
         mapView.onStart()

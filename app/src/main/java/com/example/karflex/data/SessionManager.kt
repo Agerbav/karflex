@@ -2,7 +2,6 @@ package com.example.karflex.data
 
 import android.content.Context
 
-// Nyimpen user yang lagi login pakai SharedPreferences
 class SessionManager(context: Context) {
 
     private val pref = context.getSharedPreferences("karflex_session", Context.MODE_PRIVATE)

@@ -31,7 +31,6 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null
     }
 
     override fun onCreate(db: SQLiteDatabase) {
-        // AUTOINCREMENT supaya UserID selalu naik dan tidak dipakai ulang walaupun ada data yang dihapus
         db.execSQL(
             """
             CREATE TABLE $TABLE_USERS (
@@ -43,7 +42,6 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null
             """.trimIndent()
         )
 
-        // VehicleID tidak autoincrement karena id-nya ngikut dari data JSON
         db.execSQL(
             """
             CREATE TABLE $TABLE_VEHICLE (
@@ -81,8 +79,6 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null
         db.execSQL("DROP TABLE IF EXISTS $TABLE_USERS")
         onCreate(db)
     }
-
-    // ===================== USERS =====================
 
     fun insertUser(username: String, password: String, phoneNumber: String): Boolean {
         val values = ContentValues()
@@ -140,10 +136,6 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null
         return user
     }
 
-    // ===================== VEHICLE =====================
-
-    // data dari JSON disimpan ke database. Kalau id sudah ada cukup di-update,
-    // gak pakai REPLACE karena REPLACE = delete + insert dan bisa bentrok sama foreign key di Rentals
     fun saveVehicle(vehicle: Vehicle) {
         val values = ContentValues()
         values.put("ModelName", vehicle.modelName)
@@ -206,7 +198,6 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null
         return vehicle
     }
 
-    // kendaraan dianggap sedang disewa kalau ada rental yang statusnya masih Active (dari user manapun)
     private fun getRentedVehicleIds(): HashSet<Int> {
         val ids = HashSet<Int>()
         val cursor = readableDatabase.rawQuery(
@@ -219,8 +210,6 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null
         cursor.close()
         return ids
     }
-
-    // ===================== RENTALS =====================
 
     fun insertRental(vehicleId: Int, userId: Int, duration: Int, startDate: String): Boolean {
         val values = ContentValues()
@@ -269,7 +258,6 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null
         return getRentals("r.UserID = ? AND r.Status = ?", arrayOf(userId.toString(), STATUS_ACTIVE))
     }
 
-    // semua rental milik user (active + completed), urut dari yang terbaru
     fun getRentalHistory(userId: Int, keyword: String): ArrayList<Rental> {
         updateRentalStatus()
         return getRentals("r.UserID = ? AND v.ModelName LIKE ?", arrayOf(userId.toString(), "%$keyword%"))
@@ -287,7 +275,6 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null
         return result > 0
     }
 
-    // ubah status Active -> Completed kalau waktu sekarang sudah lewat dari StartDate + Duration (hari)
     fun updateRentalStatus() {
         val db = writableDatabase
         val cursor = db.rawQuery(
@@ -306,7 +293,6 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, null
                     completedIds.add(rentalId)
                 }
             } catch (e: Exception) {
-                // format tanggal gak valid, dilewati aja
             }
         }
         cursor.close()

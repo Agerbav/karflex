@@ -9,6 +9,5 @@ data class Vehicle (
     val transmission: String,
     val image: String,
     val description: String,
-    // bukan kolom di tabel, diisi dari cek tabel Rentals
     var isRented: Boolean = false
 )

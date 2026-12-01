@@ -94,7 +94,6 @@
                 android:layout_marginTop="4dp"
                 android:text="Description" />
 
-            <!-- muncul kalau kendaraan lagi disewa -->
             <TextView
                 android:id="@+id/rentedNoticeTV"
                 android:layout_width="match_parent"

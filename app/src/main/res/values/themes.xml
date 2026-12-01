@@ -1,6 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <!-- pakai Light karena logo KarFlex ada tulisan hitam, kalau dark mode logonya jadi gak kelihatan -->
     <style name="Base.Theme.Karflex" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/dark</item>
         <item name="colorOnPrimary">@color/yellow</item>

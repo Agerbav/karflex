@@ -6,7 +6,6 @@
     android:orientation="vertical"
     tools:context=".ui.home.BrowseFragment">
 
-    <!-- header: logo + judul aplikasi -->
     <ImageView
         android:layout_width="110dp"
         android:layout_height="24dp"

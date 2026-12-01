@@ -66,7 +66,6 @@ class MyRentalFragment : Fragment() {
     private fun showUpdateDialog(rental: Rental) {
         val durationET = EditText(requireContext())
         durationET.inputType = InputType.TYPE_CLASS_NUMBER
-        // samain kayak di halaman detail, maksimal 3 digit
         durationET.filters = arrayOf(InputFilter.LengthFilter(3))
         durationET.hint = "Duration (days)"
         durationET.setText(rental.duration.toString())
