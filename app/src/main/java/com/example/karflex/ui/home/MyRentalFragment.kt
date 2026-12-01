@@ -1,6 +1,7 @@
 package com.example.karflex.ui.home
 
 import android.os.Bundle
+import android.text.InputFilter
 import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
@@ -66,6 +67,8 @@ class MyRentalFragment : Fragment() {
     private fun showUpdateDialog(rental: Rental) {
         val durationET = EditText(requireContext())
         durationET.inputType = InputType.TYPE_CLASS_NUMBER
+        // samain kayak di halaman detail, maksimal 3 digit
+        durationET.filters = arrayOf(InputFilter.LengthFilter(3))
         durationET.hint = "Duration (days)"
         durationET.setText(rental.duration.toString())
         durationET.setSelection(durationET.text.length)
