@@ -40,7 +40,6 @@ class RentalHistoryActivity : AppCompatActivity() {
         historyRV.layoutManager = LinearLayoutManager(this)
         historyRV.adapter = adapter
 
-        // filter list setiap kali user ngetik
         val searchET = findViewById<EditText>(R.id.searchET)
         searchET.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}

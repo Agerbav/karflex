@@ -58,7 +58,6 @@ class MyRentalFragment : Fragment() {
     }
 
     private fun loadRentals() {
-        // di dalam getActiveRentals sudah ada pengecekan Active -> Completed
         val list = db.getActiveRentals(userId)
         adapter.setData(list)
         emptyTV.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
@@ -67,13 +66,11 @@ class MyRentalFragment : Fragment() {
     private fun showUpdateDialog(rental: Rental) {
         val durationET = EditText(requireContext())
         durationET.inputType = InputType.TYPE_CLASS_NUMBER
-        // samain kayak di halaman detail, maksimal 3 digit
         durationET.filters = arrayOf(InputFilter.LengthFilter(3))
         durationET.hint = "Duration (days)"
         durationET.setText(rental.duration.toString())
         durationET.setSelection(durationET.text.length)
 
-        // dikasih margin biar EditText-nya gak nempel ke pinggir dialog
         val container = FrameLayout(requireContext())
         val params = FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
@@ -94,7 +91,6 @@ class MyRentalFragment : Fragment() {
 
         dialog.show()
 
-        // override tombol Update supaya dialog gak langsung ketutup kalau validasi gagal
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val input = durationET.text.toString().trim()
 

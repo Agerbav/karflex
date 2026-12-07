@@ -43,7 +43,6 @@ class VehicleAdapter(
         holder.transmissionTV.text = vehicle.transmission
         holder.priceTV.text = "${Utils.formatRupiah(vehicle.pricePerDay)} / day"
 
-        // kalau lagi disewa, card jadi merah
         if (vehicle.isRented) {
             holder.vehicleCard.setCardBackgroundColor(ContextCompat.getColor(context, R.color.red))
             setTextColor(holder, Color.WHITE)

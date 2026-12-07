@@ -99,7 +99,6 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun sendOtp(user: User) {
-        // 4 digit random, bisa diawali 0 (contoh: 0427)
         val otp = String.format(Locale.US, "%04d", Random.nextInt(0, 10000))
         val message = "Your KarFlex OTP code is $otp. Do not share this code with anyone."
 
@@ -110,7 +109,6 @@ class LoginActivity : AppCompatActivity() {
             Toast.makeText(this, "Failed to send OTP: ${e.message}", Toast.LENGTH_SHORT).show()
             return
         }
-        // di emulator SMS ke nomor sendiri gak masuk inbox, jadi buat testing OTP-nya bisa dilihat di Logcat
         Log.d("LoginActivity", "OTP for ${user.username}: $otp")
 
         Toast.makeText(this, "OTP code has been sent to ${user.phoneNumber}", Toast.LENGTH_SHORT).show()

@@ -58,7 +58,6 @@ class VehicleDetailActivity : AppCompatActivity() {
         transmissionTV.text = "Transmission : ${vehicle.transmission}"
         descriptionTV.text = vehicle.description
 
-        // kalau sudah disewa, form rent disembunyikan
         if (vehicle.isRented) {
             rentFormLayout.visibility = View.GONE
             rentedNoticeTV.visibility = View.VISIBLE
@@ -87,7 +86,6 @@ class VehicleDetailActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // cek ulang, siapa tau barusan sudah disewa
             if (db.getVehicleById(vehicle.id)?.isRented == true) {
                 Toast.makeText(this, "Sorry, this vehicle is already rented out", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
