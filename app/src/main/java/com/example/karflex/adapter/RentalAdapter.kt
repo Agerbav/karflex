@@ -11,7 +11,6 @@ import com.example.karflex.R
 import com.example.karflex.data.model.Rental
 import com.example.karflex.utils.Utils
 
-// adapter untuk list My Rental (yang masih Active)
 class RentalAdapter(
     private var rentals: ArrayList<Rental>,
     private val onUpdate: (Rental) -> Unit,

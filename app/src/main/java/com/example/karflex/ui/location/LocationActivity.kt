@@ -4,17 +4,24 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import com.example.karflex.R
-import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.OnMapReadyCallback
-import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.MarkerOptions
+import org.maplibre.android.MapLibre
+import org.maplibre.android.annotations.MarkerOptions
+import org.maplibre.android.camera.CameraUpdateFactory
+import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.maps.MapView
 
-class LocationActivity : AppCompatActivity(), OnMapReadyCallback {
+class LocationActivity : AppCompatActivity() {
+
+    companion object {
+        const val STYLE_URL = "https://tiles.openfreemap.org/styles/liberty"
+    }
+
+    private lateinit var mapView: MapView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        MapLibre.getInstance(this)
         setContentView(R.layout.activity_location)
 
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
@@ -22,22 +29,56 @@ class LocationActivity : AppCompatActivity(), OnMapReadyCallback {
         supportActionBar?.title = "Store Location"
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as SupportMapFragment
-        mapFragment.getMapAsync(this)
-    }
-
-    override fun onMapReady(googleMap: GoogleMap) {
         val karflex = LatLng(-6.201733, 106.781592)
 
-        val marker = googleMap.addMarker(
-            MarkerOptions()
-                .position(karflex)
-                .title("KarFlex")
-        )
-        marker?.showInfoWindow()
+        mapView = findViewById(R.id.mapView)
+        mapView.onCreate(savedInstanceState)
+        mapView.getMapAsync { map ->
+            map.setStyle(STYLE_URL) {
+                val marker = map.addMarker(
+                    MarkerOptions()
+                        .position(karflex)
+                        .title("KarFlex")
+                )
+                map.selectMarker(marker)
+            }
+            map.moveCamera(CameraUpdateFactory.newLatLngZoom(karflex, 16.0))
+        }
+    }
 
-        googleMap.uiSettings.isZoomControlsEnabled = true
-        googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(karflex, 16f))
+    override fun onStart() {
+        super.onStart()
+        mapView.onStart()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        mapView.onResume()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        mapView.onPause()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        mapView.onStop()
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+        mapView.onLowMemory()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        mapView.onDestroy()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        mapView.onSaveInstanceState(outState)
     }
 
     override fun onSupportNavigateUp(): Boolean {

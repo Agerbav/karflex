@@ -14,7 +14,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        
         if (!SessionManager(this).isLoggedIn()) {
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
