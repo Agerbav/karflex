@@ -69,13 +69,11 @@ class VehicleDetailActivity : AppCompatActivity() {
         rentBtn.setOnClickListener {
             val input = durationET.text.toString().trim()
 
-            // Duration must be filled
             if (input.isEmpty()) {
                 Toast.makeText(this, "Duration must be filled!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // Duration must be a number and more than 0
             val duration = input.toIntOrNull()
             if (duration == null) {
                 Toast.makeText(this, "Duration must be a number!", Toast.LENGTH_SHORT).show()
