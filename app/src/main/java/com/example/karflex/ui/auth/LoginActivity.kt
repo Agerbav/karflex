@@ -25,7 +25,6 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var db: DatabaseHelper
 
-    // user yang lagi nunggu izin SMS
     private var pendingUser: User? = null
 
     private val smsPermissionLauncher =
@@ -41,7 +40,6 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // kalau sudah pernah login (sudah lewat OTP), langsung ke home
         if (SessionManager(this).isLoggedIn()) {
             startActivity(Intent(this, MainActivity::class.java))
             finish()
@@ -81,7 +79,6 @@ class LoginActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // cek permission SMS dulu sebelum kirim OTP
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS)
                 == PackageManager.PERMISSION_GRANTED
             ) {
