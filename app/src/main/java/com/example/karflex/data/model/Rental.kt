@@ -7,7 +7,6 @@ data class Rental(
     var duration: Int,
     val startDate: String,
     val status: String,
-    // data kendaraan hasil JOIN, buat ditampilin di list
     val modelName: String,
     val brand: String
 )
